@@ -1,0 +1,421 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="岁时中国讲解展示：通过本地视频了解网站的设计理念、信息结构、视觉系统与代码实现。">
+  <meta name="theme-color" content="#1b2d27">
+  <title>讲解展示｜岁时中国</title>
+  <link rel="stylesheet" href="css/site.css">
+  <style>
+    /* =========================================================
+       讲解展示 · 本地视频播放与设计说明
+       ========================================================= */
+    .presentation-hero { min-height: 680px; height: 88svh; }
+
+    .presentation-stage {
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, .11);
+      border-radius: 24px;
+      background: #162922;
+      box-shadow: 0 28px 70px rgba(25, 44, 37, .20);
+    }
+    .presentation-stage__top {
+      padding: 13px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      border-bottom: 1px solid rgba(255, 255, 255, .08);
+      color: rgba(240, 243, 235, .62);
+      background: #1b3029;
+      font-size: 10px;
+      letter-spacing: .13em;
+    }
+    .presentation-stage__tags { display: flex; flex-wrap: wrap; gap: 7px; }
+    .presentation-stage__tags span {
+      padding: 4px 10px;
+      border: 1px solid rgba(255, 255, 255, .15);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, .05);
+    }
+    .presentation-player {
+      position: relative;
+      padding: 18px;
+      background:
+        radial-gradient(circle at 50% 45%, rgba(90, 135, 118, .26), transparent 36rem),
+        #0b1613;
+    }
+    .presentation-player video {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 14px;
+      background: #07100d;
+      object-fit: contain;
+      box-shadow: 0 16px 38px rgba(0, 0, 0, .34);
+    }
+    .presentation-error {
+      margin: 14px 2px 0;
+      padding: 11px 14px;
+      border: 1px solid rgba(220, 183, 113, .28);
+      border-radius: 11px;
+      color: #ead8b2;
+      background: rgba(220, 183, 113, .08);
+      font-size: 12px;
+      line-height: 1.7;
+    }
+    .presentation-error[hidden] { display: none; }
+    .presentation-bar {
+      padding: 20px 24px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+      color: #edf1eb;
+      background: #172b24;
+    }
+    .presentation-bar__copy small {
+      display: block;
+      color: rgba(238, 242, 234, .48);
+      font-size: 10px;
+      letter-spacing: .15em;
+    }
+    .presentation-bar__copy strong {
+      display: block;
+      margin-top: 4px;
+      font-family: var(--serif);
+      font-size: 24px;
+      font-weight: 500;
+      letter-spacing: .03em;
+    }
+    .presentation-bar__copy span {
+      display: block;
+      margin-top: 3px;
+      color: rgba(238, 242, 234, .55);
+      font-family: var(--serif);
+      font-size: 12px;
+    }
+    .presentation-actions { display: flex; flex-wrap: wrap; gap: 9px; }
+    .presentation-action {
+      min-height: 40px;
+      padding: 0 16px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: 1px solid rgba(255, 255, 255, .22);
+      border-radius: 999px;
+      color: #f3f0e6;
+      background: rgba(255, 255, 255, .06);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: .06em;
+      transition: transform .22s ease, background .22s ease, color .22s ease, border-color .22s ease;
+    }
+    .presentation-action:hover {
+      border-color: rgba(255, 255, 255, .42);
+      background: rgba(255, 255, 255, .12);
+      transform: translateY(-2px);
+    }
+    .presentation-action--primary {
+      color: #20342e;
+      border-color: #efe8d7;
+      background: #efe8d7;
+    }
+    .presentation-action--primary:hover {
+      color: #20342e;
+      border-color: #fff9ea;
+      background: #fff9ea;
+    }
+    .presentation-hint {
+      margin: 15px 4px 0;
+      color: var(--ink-faint);
+      font-family: var(--serif);
+      font-size: 12px;
+      line-height: 1.8;
+      text-align: center;
+    }
+    .presentation-topics {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .presentation-topic {
+      position: relative;
+      min-height: 218px;
+      padding: 24px 21px 21px;
+      overflow: hidden;
+      border: 1px solid rgba(55, 78, 69, .11);
+      border-radius: 18px;
+      background: rgba(251, 249, 244, .78);
+      box-shadow: 0 10px 28px rgba(42, 59, 52, .065);
+      transition: transform .28s ease, box-shadow .28s ease, background .28s ease;
+    }
+    .presentation-topic:hover {
+      background: rgba(255, 255, 255, .94);
+      box-shadow: 0 17px 38px rgba(42, 59, 52, .11);
+      transform: translateY(-4px);
+    }
+    .presentation-topic__num {
+      color: #a08a5a;
+      font-family: var(--serif);
+      font-size: 13px;
+      letter-spacing: .1em;
+    }
+    .presentation-topic h3 {
+      margin: 18px 0 0;
+      font-family: var(--serif);
+      font-size: 22px;
+      font-weight: 600;
+      line-height: 1.35;
+    }
+    .presentation-topic p {
+      margin: 10px 0 0;
+      color: var(--ink-soft);
+      font-family: var(--serif);
+      font-size: 13px;
+      line-height: 1.85;
+    }
+    .presentation-outline {
+      margin-top: 22px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .presentation-outline__item {
+      padding: 22px 22px 20px;
+      border: 1px solid rgba(55, 78, 69, .11);
+      border-top: 2px solid rgba(166, 138, 83, .5);
+      border-radius: 17px;
+      background: rgba(250, 248, 242, .6);
+      box-shadow: 0 8px 24px rgba(42, 59, 52, .055);
+    }
+    .presentation-outline__item small {
+      display: block;
+      color: #9b875e;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: .13em;
+    }
+    .presentation-outline__item h3 {
+      margin: 8px 0 0;
+      font-family: var(--serif);
+      font-size: 21px;
+      font-weight: 600;
+      line-height: 1.4;
+    }
+    .presentation-outline__item p {
+      margin: 8px 0 0;
+      color: var(--ink-soft);
+      font-family: var(--serif);
+      font-size: 13px;
+      line-height: 1.85;
+    }
+    @media (max-width: 1020px) {
+      .presentation-topics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 760px) {
+      .presentation-hero { min-height: 650px; height: 92svh; }
+      .presentation-stage { border-radius: 18px; }
+      .presentation-stage__top { padding: 12px 15px; align-items: flex-start; flex-direction: column; gap: 8px; }
+      .presentation-player { padding: 9px; }
+      .presentation-player video { border-radius: 10px; }
+      .presentation-bar { padding: 19px 17px 20px; align-items: flex-start; flex-direction: column; gap: 15px; }
+      .presentation-bar__copy strong { font-size: 21px; }
+      .presentation-actions { width: 100%; }
+      .presentation-action { flex: 1; }
+      .presentation-topics { grid-template-columns: 1fr; }
+      .presentation-topic { min-height: 0; }
+      .presentation-outline { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 420px) {
+      .presentation-actions { flex-direction: column; }
+      .presentation-action { width: 100%; }
+    }
+  </style>
+</head>
+<body class="presentation-page">
+  <a class="skip-link" href="#main">跳到正文</a>
+
+  <!-- 子页导航 -->
+  <header class="sub-header sub-header--on-dark" data-header>
+    <div class="header-inner">
+      <a class="brand" href="index.html" aria-label="岁时中国首页">
+        <span class="brand__cn">岁时中国</span>
+        <span class="brand__en">THE CHINESE SEASONS</span>
+      </a>
+      <button class="nav-toggle" type="button" aria-label="打开导航" aria-expanded="false" data-nav-toggle>
+        <span></span><span></span>
+      </button>
+      <nav class="sub-nav" aria-label="主导航" data-nav>
+        <a href="index.html#preface">序章</a>
+        <a href="china.html">地域长卷</a>
+        <a href="films.html">影像志</a>
+        <a href="heritage.html">文档文献</a>
+        <a href="presentation.html" aria-current="page">讲解展示</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- 首屏 -->
+    <section class="sub-hero sub-hero--ink presentation-hero" id="page-top" aria-labelledby="presentation-title" data-hero-gallery="presentation">
+      <div class="sub-hero__art" data-hero-art aria-hidden="true"></div>
+      <div class="sub-hero__veil" aria-hidden="true"></div>
+      <div class="sub-hero__content">
+        <div>
+          <p class="sub-hero__eyebrow">讲解展示 · DESIGN &amp; IMPLEMENTATION</p>
+          <h1 id="presentation-title">讲解展示<em>读懂设计，也读懂实现</em></h1>
+          <p class="sub-hero__lead">通过项目讲解影片，了解《岁时中国》的设计理念、信息结构、视觉系统与代码实现，以及东方美学如何转化为可交互的网页体验。</p>
+        </div>
+        <aside class="sub-hero__aside" aria-label="视频类型">
+          <small>项目讲解影片</small>
+          <strong>本地视频<br>随站发布</strong>
+          <p>HTML5 原生播放器，视频文件随 GitHub Pages 一同部署。</p>
+        </aside>
+      </div>
+      <div class="scroll-note" aria-hidden="true">
+        <div class="scroll-note__inner">
+          <span>向下，观看项目讲解</span>
+          <span>设计理念 · 网站结构 · 美化与实现</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 视频播放 -->
+    <section class="section" id="player" aria-labelledby="player-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <p class="eyebrow">一 · 演示影片</p>
+            <h2 class="display-title" id="player-title">三分钟，读懂<br>网站的诞生过程。</h2>
+          </div>
+          <p class="section-lead">影片重点讲解设计选择背后的原因：为什么采用水彩与卡片结合，为什么使用弧形轮盘，如何组织首页、地域长卷、影像志与文档文献，以及移动端和动效系统如何实现。</p>
+        </div>
+
+        <div class="presentation-stage reveal">
+          <div class="presentation-stage__top">
+            <span>PROJECT PRESENTATION · 本地视频播放</span>
+            <div class="presentation-stage__tags" aria-label="视频特征">
+              <span>HTML5 Video</span>
+              <span>GitHub Pages</span>
+              <span>MP4</span>
+            </div>
+          </div>
+
+          <div class="presentation-player">
+            <video
+              controls
+              preload="metadata"
+              playsinline
+              poster="images/web/picsum-1021.jpg"
+              aria-label="岁时中国网站设计与实现讲解视频"
+              data-local-video
+            >
+              <source src="videos/meeting_01-compressed.mp4" type="video/mp4">
+              <source src="videos/meeting_01.mp4" type="video/mp4">
+              您的浏览器不支持 HTML5 视频播放，请下载视频后观看。
+            </video>
+            <p class="presentation-error" data-video-error hidden>
+              暂未找到视频文件。请确认 <code>videos/meeting_01-compressed.mp4</code> 已放入 <code>html/videos</code> 目录并随网站一起提交。
+            </p>
+          </div>
+
+          <div class="presentation-bar">
+            <div class="presentation-bar__copy">
+              <small>项目演示 · 网站设计讲解</small>
+              <strong>岁时中国 · 设计与实现</strong>
+              <span>建议全屏播放，体验设计细节与交互效果</span>
+            </div>
+            <div class="presentation-actions">
+              <a class="presentation-action presentation-action--primary" href="videos/meeting_01-compressed.mp4" download>下载压缩视频</a>
+            </div>
+          </div>
+        </div>
+
+        <p class="presentation-hint reveal">视频采用浏览器原生控件播放，无第三方播放器依赖；若浏览器未自动显示画面，可点击视频中央播放键或下载后观看。</p>
+      </div>
+    </section>
+
+    <!-- 播放说明 -->
+    <section class="section" id="notes" aria-labelledby="notes-title">
+      <div class="container">
+        <div class="section-head section-head--center reveal">
+          <p class="eyebrow">二 · 播放说明</p>
+          <h2 class="display-title" id="notes-title">随站点发布，也能稳定播放。</h2>
+          <p class="section-lead">视频与网页一起存放在项目目录中，通过相对路径加载，部署到 GitHub Pages 后无需额外修改地址。</p>
+        </div>
+        <div class="source-grid reveal">
+          <article class="source-card">
+            <small>LOCAL VIDEO</small>
+            <strong>本地压缩视频</strong>
+            <p>页面优先加载 <code>videos/meeting_01-compressed.mp4</code>；如压缩版本暂缺，会继续尝试原始 MP4 文件。</p>
+            <em>随仓库提交 · 相对路径引用</em>
+          </article>
+          <article class="source-card">
+            <small>GITHUB PAGES</small>
+            <strong>静态部署兼容</strong>
+            <p>页面、脚本、图片与视频均位于 <code>html/</code> 目录内，推送到 Pages 分支或目录后即可直接访问。</p>
+            <em>无服务端依赖 · 无需构建</em>
+          </article>
+          <article class="source-card">
+            <small>COMPATIBILITY</small>
+            <strong>浏览器原生播放</strong>
+            <p>使用 H.264 视频与 AAC 音频的 MP4 格式兼容性最佳，建议在最新版 Chrome、Edge、Safari 或 Firefox 中观看。</p>
+            <em>HTML5 Video · 支持下载播放</em>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 页脚 -->
+  <footer class="sub-footer">
+    <div class="container">
+      <div class="sub-footer__grid">
+        <div class="sub-footer__brand">
+          <strong>岁时中国</strong>
+          <p>讲解展示页集中呈现网站的设计理念、信息结构、视觉系统与代码实现，视频随站点文件一同发布。</p>
+        </div>
+        <div class="sub-footer__col">
+          <h3>观看</h3>
+          <a href="#player">演示影片</a>
+          <a href="#notes">播放说明</a>
+        </div>
+        <div class="sub-footer__col">
+          <h3>网站</h3>
+          <a href="index.html">首页</a>
+          <a href="china.html">地域长卷</a>
+          <a href="films.html">影像志</a>
+        </div>
+        <div class="sub-footer__col">
+          <h3>资料</h3>
+          <a href="heritage.html">文档文献</a>
+          <a href="heritage.html#sources">文献来源</a>
+          <a href="index.html#complete">完整卷入口</a>
+        </div>
+      </div>
+      <div class="sub-footer__bottom">
+        <span>© 2026 岁时中国 · 讲解展示</span>
+        <span>本地视频 · HTML5 原生播放 · 适配 GitHub Pages</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/scene-engine.js"></script>
+  <script src="js/site.js"></script>
+  <script>
+    // 视频未能载入时显示明确提示，不影响页面其他功能。
+    (() => {
+      const video = document.querySelector("[data-local-video]");
+      const error = document.querySelector("[data-video-error]");
+      if (!video || !error) return;
+      video.addEventListener("error", () => { error.hidden = false; });
+      const lastSource = video.querySelector("source:last-of-type");
+      if (lastSource) lastSource.addEventListener("error", () => { error.hidden = false; });
+    })();
+  </script>
+</body>
+</html>
