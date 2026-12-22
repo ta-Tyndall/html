@@ -3409,6 +3409,32 @@ img, svg { display: block; max-width: 100%; }
   transition: color .2s ease, transform .2s ease;
 }
 .sub-footer__col a:hover { color: #fff; transform: translateX(3px); }
+.footer-contact {
+  padding: 20px 0 15px;
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  border-bottom: 1px solid rgba(235, 241, 234, .08);
+}
+.footer-contact span {
+  color: rgba(229, 236, 228, .46);
+  font-size: 10px;
+  letter-spacing: .18em;
+}
+.footer-contact a {
+  color: #e6d1a4;
+  font-family: var(--serif);
+  font-size: 20px;
+  letter-spacing: .08em;
+  transition: color .22s ease;
+}
+.footer-contact a:hover { color: #fff; }
+.footer-contact small {
+  color: rgba(229, 236, 228, .34);
+  font-size: 10px;
+  letter-spacing: .05em;
+}
 .sub-footer__bottom {
   padding-top: 22px;
   display: flex;
